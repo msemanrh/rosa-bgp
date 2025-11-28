@@ -21,8 +21,16 @@ variable "rosa_bgp_asn" {
   default = "65001"
 }
 
-variable "rs_amazon_side_asn" {
-  default = "65000"
+variable "rs1_amazon_side_asn" {
+  default = "65001"
+}
+
+variable "rs2_amazon_side_asn" {
+  default = "65002"
+}
+
+variable "rs3_amazon_side_asn" {
+  default = "65003"
 }
 
 variable "vpc1-rosa_cidr" {
