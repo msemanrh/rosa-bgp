@@ -35,6 +35,15 @@ data "external" "wait_for_router3" {
   }
 }
 
+# run script to disable src/dst checking of all ec2 instances with tag bgp_router=true
+resource "null_resource" "disable_src_dst_check_sh" {
+  provisioner "local-exec" {
+    command = "${path.module}/scripts/disable_src_dst_check.sh"
+    interpreter = ["/bin/bash"]
+  }
+  depends_on = [data.external.wait_for_router1 , data.external.wait_for_router2 , data.external.wait_for_router3]
+}
+
 locals {
   tags = {
     Owner = var.owner
