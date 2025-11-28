@@ -58,17 +58,3 @@ resource "aws_vpc_route_server_endpoint" "vpc1-rs2-subnet2-ep2" {
   )
   depends_on = [aws_vpc_route_server_vpc_association.vpc1-rs2-assoc]
 }
-
-# OUTPUTS
-
-# endpoint IPs
-output "vpc1-rs2-subnet2-ep1_ip" {
-  value = aws_vpc_route_server_endpoint.vpc1-rs2-subnet2-ep1.eni_address
-}
-output "vpc1-rs2-subnet2-ep2_ip" {
-  value = aws_vpc_route_server_endpoint.vpc1-rs2-subnet2-ep2.eni_address
-}
-
-output "vpc1-rs2-asn" {
-  value = aws_vpc_route_server.vpc1-rs2.amazon_side_asn
-}
