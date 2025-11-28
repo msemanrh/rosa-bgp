@@ -1,0 +1,60 @@
+# create route server
+resource "aws_vpc_route_server" "vpc1-rs3" {
+  amazon_side_asn           = var.rs3_amazon_side_asn
+  persist_routes            = "disable"
+  #  persist_routes_duration   = 1
+  sns_notifications_enabled = false
+
+  tags = merge(
+    local.tags,
+    {
+    Name = "${module.rosa-vpc.name}-rs3"
+    }
+  )
+}
+
+
+# associate route server with VPC
+resource "aws_vpc_route_server_vpc_association" "vpc1-rs3-assoc" {
+  route_server_id = aws_vpc_route_server.vpc1-rs3.route_server_id
+  vpc_id = module.rosa-vpc.vpc_id
+  depends_on = [module.rosa-vpc]
+}
+
+
+# enable propagation for private subnet
+resource "aws_vpc_route_server_propagation" "vpc1-rs3-propag" {
+  route_server_id = aws_vpc_route_server.vpc1-rs3.route_server_id
+  route_table_id = module.rosa-vpc.private_route_table_ids[2]
+  depends_on = [aws_vpc_route_server_vpc_association.vpc1-rs3-assoc , module.rosa-vpc]
+}
+# enable propagation for public subnet
+resource "aws_vpc_route_server_propagation" "vpc1-rs3-propag_pub" {
+  route_server_id = aws_vpc_route_server.vpc1-rs3.route_server_id
+  route_table_id = module.rosa-vpc.public_route_table_ids[2]
+  depends_on = [aws_vpc_route_server_vpc_association.vpc1-rs3-assoc , module.rosa-vpc]
+}
+
+# subnet3
+resource "aws_vpc_route_server_endpoint" "vpc1-rs3-subnet3-ep1" {
+  route_server_id = aws_vpc_route_server.vpc1-rs3.route_server_id
+  subnet_id = module.rosa-vpc.private_subnets[2]
+  tags = merge(
+    local.tags,
+    {
+    Name = "${module.rosa-vpc.name}-rs3-private_subnet3-ep1"
+    }
+  )
+  depends_on = [aws_vpc_route_server_vpc_association.vpc1-rs3-assoc]
+}
+resource "aws_vpc_route_server_endpoint" "vpc1-rs3-subnet3-ep2" {
+  route_server_id = aws_vpc_route_server.vpc1-rs3.route_server_id
+  subnet_id = module.rosa-vpc.private_subnets[2]
+  tags = merge(
+    local.tags,
+    {
+    Name = "${module.rosa-vpc.name}-rs3-private_subnet3-ep2"
+    }
+  )
+  depends_on = [aws_vpc_route_server_vpc_association.vpc1-rs3-assoc]
+}
